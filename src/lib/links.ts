@@ -1,3 +1,5 @@
+import aff from "@/data/affiliate.json";
+
 export type Filter = {
   /** slug kraju lub regionu na wakacje.pl */
   place?: string;
@@ -12,6 +14,11 @@ export type Filter = {
 
 const BASE = "https://www.wakacje.pl/lastminute/";
 
+/** Parametry TravelLead doklejane do każdego linku do wakacje.pl */
+export function trackingQuery(content = "wakacjego"): string {
+  return new URLSearchParams({ ...aff.wakacje, utm_content: content }).toString();
+}
+
 /** Adres listy last minute na wakacje.pl z filtrami w formacie ?token1,token2 */
 export function wakacjeUrl(f: Filter = {}): string {
   const tokens = [
@@ -24,13 +31,13 @@ export function wakacjeUrl(f: Filter = {}): string {
   return `${BASE}${path}${tokens.length ? `?${tokens.join(",")}` : ""}`;
 }
 
-/** Owija adres w deeplink TravelLead według szablonu z NEXT_PUBLIC_DEEPLINK_TEMPLATE ({url}). */
-export function affiliate(url: string): string {
-  const tpl = process.env.NEXT_PUBLIC_DEEPLINK_TEMPLATE;
-  if (!tpl || !tpl.includes("{url}")) return url;
-  return tpl.replace("{url}", encodeURIComponent(url));
+/** Link partnerski do listy ofert na wakacje.pl */
+export function offerLink(f: Filter = {}, content = "lista"): string {
+  const url = wakacjeUrl(f);
+  return url + (url.includes("?") ? "&" : "?") + trackingQuery(content);
 }
 
-export function offerLink(f: Filter = {}): string {
-  return affiliate(wakacjeUrl(f));
+/** Zamaskowany link do konkretnej oferty (ścieżka /oferty/... z API widgetu) */
+export function singleOfferLink(path: string, content = "oferta"): string {
+  return `/go/oferta/?c=${encodeURIComponent(content)}&u=${encodeURIComponent(path)}`;
 }

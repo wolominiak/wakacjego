@@ -6,6 +6,8 @@ import { countries } from "@/data/countries";
 import { allPaths, resolve, type PageSpec } from "@/lib/routes";
 import { body, facts, faq, lead } from "@/lib/content";
 import { OfferButton } from "@/components/OfferButton";
+import { OfferBrowser } from "@/components/OfferBrowser";
+import { offerLink } from "@/lib/links";
 import { LinkGrid, type GridItem } from "@/components/LinkGrid";
 
 export const dynamicParams = false;
@@ -114,6 +116,8 @@ export default async function Page({ params }: Props) {
   if (!s) notFound();
 
   const f = facts(s);
+  const hasList = !s.country || !!s.country.apiId;
+  const pool = countries.filter((c) => c.apiId).map((c) => ({ id: c.apiId!, name: c.name }));
   const q = faq(s);
   const ctaPlace = s.region?.inRegion ?? s.country?.inCountry;
   const jsonLd = {
@@ -145,8 +149,12 @@ export default async function Page({ params }: Props) {
           <h1>{s.h1}</h1>
           <p className="lead">{lead(s)}</p>
           <div className="cta-row">
-            <OfferButton filter={s.filter}>Zobacz oferty last minute</OfferButton>
-            <span className="cta-note">Aktualne ceny i wolne miejsca na Wakacje.pl</span>
+            {hasList ? (
+              <a href="#oferty" className="btn btn-primary">Zobacz oferty last minute</a>
+            ) : (
+              <OfferButton filter={s.filter}>Zobacz oferty last minute</OfferButton>
+            )}
+            <span className="cta-note">Aktualne ceny i wolne miejsca, oferty kilkudziesięciu biur podróży</span>
           </div>
         </div>
       </section>
@@ -163,6 +171,23 @@ export default async function Page({ params }: Props) {
           </section>
         )}
 
+        {hasList && (
+          <section className="block">
+            <h2>Aktualne oferty {s.h1.replace("Last minute", "last minute")}</h2>
+            <OfferBrowser
+              pool={pool}
+              countryId={s.country?.apiId}
+              regionName={s.region?.name}
+              airportName={s.airport?.name}
+              allInclusive={s.allInclusive}
+              week={s.special?.slug === "na-tydzien"}
+              sylwester={s.special?.slug === "sylwester"}
+              cmp={s.path.join("-").slice(0, 40)}
+              allLink={offerLink(s.filter, "brak-ofert")}
+            />
+          </section>
+        )}
+
         <section className="block prose">
           <h2>Jak złapać dobre last minute{ctaPlace ? ` ${ctaPlace}` : ""}</h2>
           {body(s).map((t, i) => (
@@ -175,7 +200,7 @@ export default async function Page({ params }: Props) {
             <strong>Wolne miejsca znikają szybko.</strong>
             <span> Sprawdź, co jest dostępne teraz.</span>
           </div>
-          <OfferButton filter={s.filter}>Pokaż oferty</OfferButton>
+          <OfferButton filter={s.filter}>Wszystkie oferty na Wakacje.pl</OfferButton>
         </section>
 
         {related(s).map((r) => (

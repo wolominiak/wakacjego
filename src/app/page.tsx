@@ -2,7 +2,8 @@ import Link from "next/link";
 import { airports } from "@/data/airports";
 import { countries } from "@/data/countries";
 import { specials } from "@/lib/routes";
-import { Finder } from "@/components/Finder";
+import { OfferBrowser } from "@/components/OfferBrowser";
+import { offerLink } from "@/lib/links";
 import { LinkGrid } from "@/components/LinkGrid";
 
 export const revalidate = 86400;
@@ -33,14 +34,27 @@ export default function Home() {
               i sprawdź, co da się złapać teraz.
             </p>
           </div>
-          <Finder
-            airports={airports.map((a) => ({ slug: a.slug, name: a.name }))}
-            countries={countries.map((c) => ({ slug: c.slug, name: c.name }))}
-          />
+          <div className="hero-side">
+            <a href="#oferty" className="btn btn-primary btn-lg">Pokaż oferty last minute</a>
+            <div className="hero-stats">
+              <div><b>{countries.length}</b><span>kierunków</span></div>
+              <div><b>{airports.length}</b><span>lotnisk</span></div>
+              <div><b>24/7</b><span>aktualne ceny</span></div>
+            </div>
+          </div>
         </div>
       </section>
 
       <div className="wrap content">
+        <section className="block">
+          <h2>Oferty last minute</h2>
+          <OfferBrowser
+            pool={countries.filter((c) => c.apiId).map((c) => ({ id: c.apiId!, name: c.name }))}
+            cmp="home"
+            allLink={offerLink({}, "brak-ofert")}
+          />
+        </section>
+
         <section className="block">
           <h2>Gdzie lecieć w {MONTHS[m - 1]}</h2>
           <ul className="cards">

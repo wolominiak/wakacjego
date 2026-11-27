@@ -26,6 +26,8 @@ export type Country = {
   popular: boolean;
   /** czy slug został sprawdzony na wakacje.pl */
   verified: boolean;
+  /** ID kraju w API widgetu wakacje.pl (TravelLead); brak = bez listy ofert */
+  apiId?: number;
   intro: string;
   regions?: Region[];
 };
@@ -37,6 +39,7 @@ const SUMMER = [5, 6, 7, 8, 9, 10];
 export const countries: Country[] = [
   {
     slug: "egipt",
+    apiId: 37,
     name: "Egipt",
     to: "do Egiptu",
     inCountry: "w Egipcie",
@@ -58,6 +61,7 @@ export const countries: Country[] = [
   },
   {
     slug: "turcja",
+    apiId: 16,
     name: "Turcja",
     to: "do Turcji",
     inCountry: "w Turcji",
@@ -73,6 +77,7 @@ export const countries: Country[] = [
   },
   {
     slug: "grecja",
+    apiId: 29,
     name: "Grecja",
     to: "do Grecji",
     inCountry: "w Grecji",
@@ -94,6 +99,7 @@ export const countries: Country[] = [
   },
   {
     slug: "hiszpania",
+    apiId: 33,
     name: "Hiszpania",
     to: "do Hiszpanii",
     inCountry: "w Hiszpanii",
@@ -114,6 +120,7 @@ export const countries: Country[] = [
   },
   {
     slug: "tunezja",
+    apiId: 65,
     name: "Tunezja",
     to: "do Tunezji",
     inCountry: "w Tunezji",
@@ -129,6 +136,7 @@ export const countries: Country[] = [
   },
   {
     slug: "bulgaria",
+    apiId: 305,
     name: "Bułgaria",
     to: "do Bułgarii",
     inCountry: "w Bułgarii",
@@ -144,6 +152,7 @@ export const countries: Country[] = [
   },
   {
     slug: "cypr",
+    apiId: 110,
     name: "Cypr",
     to: "na Cypr",
     inCountry: "na Cyprze",
@@ -159,6 +168,7 @@ export const countries: Country[] = [
   },
   {
     slug: "maroko",
+    apiId: 44,
     name: "Maroko",
     to: "do Maroka",
     inCountry: "w Maroku",
@@ -174,6 +184,7 @@ export const countries: Country[] = [
   },
   {
     slug: "chorwacja",
+    apiId: 32,
     name: "Chorwacja",
     to: "do Chorwacji",
     inCountry: "w Chorwacji",
@@ -189,6 +200,7 @@ export const countries: Country[] = [
   },
   {
     slug: "albania",
+    apiId: 436,
     name: "Albania",
     to: "do Albanii",
     inCountry: "w Albanii",
@@ -204,6 +216,7 @@ export const countries: Country[] = [
   },
   {
     slug: "czarnogora",
+    apiId: 283,
     name: "Czarnogóra",
     to: "do Czarnogóry",
     inCountry: "w Czarnogórze",
@@ -218,6 +231,7 @@ export const countries: Country[] = [
   },
   {
     slug: "wlochy",
+    apiId: 31,
     name: "Włochy",
     to: "do Włoch",
     inCountry: "we Włoszech",
@@ -232,6 +246,7 @@ export const countries: Country[] = [
   },
   {
     slug: "portugalia",
+    apiId: 74,
     name: "Portugalia",
     to: "do Portugalii",
     inCountry: "w Portugalii",
@@ -246,6 +261,7 @@ export const countries: Country[] = [
   },
   {
     slug: "malta",
+    apiId: 99,
     name: "Malta",
     to: "na Maltę",
     inCountry: "na Malcie",
@@ -260,6 +276,7 @@ export const countries: Country[] = [
   },
   {
     slug: "zjednoczone-emiraty-arabskie",
+    apiId: 375,
     name: "Emiraty Arabskie",
     to: "do Emiratów",
     inCountry: "w Emiratach",
@@ -274,6 +291,7 @@ export const countries: Country[] = [
   },
   {
     slug: "zanzibar",
+    apiId: 39,
     name: "Zanzibar",
     to: "na Zanzibar",
     inCountry: "na Zanzibarze",
@@ -288,6 +306,7 @@ export const countries: Country[] = [
   },
   {
     slug: "malediwy",
+    apiId: 87,
     name: "Malediwy",
     to: "na Malediwy",
     inCountry: "na Malediwach",
@@ -302,6 +321,7 @@ export const countries: Country[] = [
   },
   {
     slug: "tajlandia",
+    apiId: 14,
     name: "Tajlandia",
     to: "do Tajlandii",
     inCountry: "w Tajlandii",
@@ -316,6 +336,7 @@ export const countries: Country[] = [
   },
   {
     slug: "dominikana",
+    apiId: 86,
     name: "Dominikana",
     to: "na Dominikanę",
     inCountry: "na Dominikanie",
@@ -330,6 +351,7 @@ export const countries: Country[] = [
   },
   {
     slug: "meksyk",
+    apiId: 26,
     name: "Meksyk",
     to: "do Meksyku",
     inCountry: "w Meksyku",
@@ -344,6 +366,7 @@ export const countries: Country[] = [
   },
   {
     slug: "kenia",
+    apiId: 38,
     name: "Kenia",
     to: "do Kenii",
     inCountry: "w Kenii",
@@ -358,6 +381,7 @@ export const countries: Country[] = [
   },
   {
     slug: "sri-lanka",
+    apiId: 146,
     name: "Sri Lanka",
     to: "na Sri Lankę",
     inCountry: "na Sri Lance",

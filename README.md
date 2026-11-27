@@ -1,6 +1,6 @@
 # wakacjeGO (wakacjego.pl)
 
-Serwis tylko z ofertami last minute. Next.js (SSG) na Vercelu, deeplinki do wakacje.pl przez TravelLead.
+Serwis tylko z ofertami last minute. Next.js (SSG) na Vercelu. Listy ofert z API widgetu TravelLead (widget.wakacje.pl), pobierane w przeglądarce, tak jak na lecimynawakacje.pl.
 
 ## Uruchomienie
 
@@ -11,7 +11,6 @@ npm run dev
 
 ## Zmienne środowiskowe (Vercel)
 
-- `NEXT_PUBLIC_DEEPLINK_TEMPLATE` - szablon deeplinka TravelLead, `{url}` zostaje zastąpione zakodowanym adresem wakacje.pl. Bez tej zmiennej linki idą bez afiliacji.
 - `NEXT_PUBLIC_SITE_URL` - domyślnie https://wakacjego.pl
 
 ## Struktura URL
@@ -30,3 +29,9 @@ npm run dev
 Dane: `src/data/countries.ts`, `src/data/airports.ts`. Pole `verified: false` oznacza slug/token niesprawdzony na wakacje.pl.
 
 Indeksowanie: kraje, lotniska, specjalne, all inclusive, kraj x główne lotnisko (kraje `popular`), regiony `verified`. Reszta ma `noindex, follow` i nie trafia do sitemapy.
+
+## Linki partnerskie
+
+Parametry TravelLead w `src/data/affiliate.json` (a_aid 1874, kampania `1874-wakacjego.pl`).
+Pojedyncze oferty idą przez `/go/oferta/?u=...`, które dokleja parametry i przekierowuje na wakacje.pl.
+ID krajów w API (`apiId` w `src/data/countries.ts`) są te same co w lecimynawakacje.pl.
