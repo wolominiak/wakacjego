@@ -32,6 +32,6 @@ Indeksowanie: kraje, lotniska, specjalne, all inclusive, kraj x główne lotnisk
 
 ## Linki partnerskie
 
-Parametry TravelLead w `src/data/affiliate.json` (a_aid 1874, kampania `1874-wakacjego.pl`).
+Parametry TravelLead w `src/data/affiliate.json` (a_aid 1874, kampania tymczasowo `1874-lecimynawakacje.pl`, po dodaniu domeny w TravelLead zmienić na `1874-wakacjego.pl`).
 Pojedyncze oferty idą przez `/go/oferta/?u=...`, które dokleja parametry i przekierowuje na wakacje.pl.
 ID krajów w API (`apiId` w `src/data/countries.ts`) są te same co w lecimynawakacje.pl.
